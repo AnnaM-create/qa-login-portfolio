@@ -14,7 +14,8 @@ UI-автотесты ещё не запускались.
 - [Пример баг-репорта](bug_reports.md)
 - [Тест-кейсы](test_cases.md)
 
-- ## Автоматизация
+ 
+ ## Автоматизация
 
 UI-тест: [LoginTest.java](src/test/java/ru/qa/LoginTest.java)
 
