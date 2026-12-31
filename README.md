@@ -20,4 +20,5 @@ UI-тест: [LoginTest.java](src/test/java/ru/qa/LoginTest.java)
 Команда запуска: `mvn test`.
 
 ## Статус
-UI-автотест успешно запущен на GitHub Actions.
+UI-автотесты: 
+Два UI-автотеста успешно запущены на GitHub Actions.
