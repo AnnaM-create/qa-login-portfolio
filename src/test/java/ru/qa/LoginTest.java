@@ -36,16 +36,38 @@ class LoginTest {
 
     @Test
     void validLogin() {
-        driver.get("https://the-internet.herokuapp.com/login");
-        driver.findElement(By.id("username")).sendKeys("tomsmith");
-        driver.findElement(By.id("password")).sendKeys("SuperSecretPassword!");
-        driver.findElement(By.cssSelector("button[type='submit']")).click();
-
+        login("tomsmith", "SuperSecretPassword!");
         WebElement flash = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(By.id("flash")));
+        String message = flash.getText();
+
+        assertTrue(driver.getCurrentUrl().contains("/secure"),
+                "Current URL: " + driver.getCurrentUrl());
         assertTrue(
-        flash.getText().toLowerCase().contains("logged in as")
-                || flash.getText().toLowerCase().contains("logged into a secure area"),
-        "Actual message: " + flash.getText());
+                message.toLowerCase().contains("logged in as")
+                        || message.toLowerCase().contains("logged into a secure area"),
+                "Actual message: " + message);
+    }
+
+    @Test
+    void invalidPassword() {
+        login("tomsmith", "wrong-password");
+        WebElement flash = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(By.id("flash")));
+        String message = flash.getText();
+
+        assertTrue(driver.getCurrentUrl().contains("/login"),
+                "Current URL: " + driver.getCurrentUrl());
+        assertTrue(message.toLowerCase().contains("invalid"),
+                "Actual message: " + message);
+    }
+
+    private void login(String username, String password) {
+        driver.get("https://the-internet.herokuapp.com/login");
+        driver.findElement(By.id("username")).sendKeys(username);
+        if (!password.isEmpty()) {
+            driver.findElement(By.id("password")).sendKeys(password);
+        }
+        driver.findElement(By.cssSelector("button[type='submit']")).click();
     }
 }
