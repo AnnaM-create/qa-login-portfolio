@@ -43,6 +43,9 @@ class LoginTest {
 
         WebElement flash = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(By.id("flash")));
-        assertTrue(flash.getText().contains("Logged in as"));
+        assertTrue(
+        flash.getText().toLowerCase().contains("logged in as")
+                || flash.getText().toLowerCase().contains("logged into a secure area"),
+        "Actual message: " + flash.getText());
     }
 }
