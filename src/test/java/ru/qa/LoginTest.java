@@ -69,5 +69,17 @@ class LoginTest {
             driver.findElement(By.id("password")).sendKeys(password);
         }
         driver.findElement(By.cssSelector("button[type='submit']")).click();
+
+            @Test
+    void emptyPassword() {
+        login("tomsmith", "");
+        WebElement flash = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(By.id("flash")));
+        String message = flash.getText();
+
+        assertTrue(driver.getCurrentUrl().contains("/login"),
+                "Current URL: " + driver.getCurrentUrl());
+        assertTrue(message.toLowerCase().contains("invalid"),
+                "Actual message: " + message);
     }
 }
