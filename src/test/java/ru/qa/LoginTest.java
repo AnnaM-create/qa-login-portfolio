@@ -31,7 +31,9 @@ class LoginTest {
 
     @AfterEach
     void tearDown() {
-        if (driver != null) driver.quit();
+        if (driver != null) {
+            driver.quit();
+        }
     }
 
     @Test
@@ -62,15 +64,7 @@ class LoginTest {
                 "Actual message: " + message);
     }
 
-    private void login(String username, String password) {
-        driver.get("https://the-internet.herokuapp.com/login");
-        driver.findElement(By.id("username")).sendKeys(username);
-        if (!password.isEmpty()) {
-            driver.findElement(By.id("password")).sendKeys(password);
-        }
-        driver.findElement(By.cssSelector("button[type='submit']")).click();
-
-            @Test
+    @Test
     void emptyPassword() {
         login("tomsmith", "");
         WebElement flash = wait.until(
@@ -81,5 +75,14 @@ class LoginTest {
                 "Current URL: " + driver.getCurrentUrl());
         assertTrue(message.toLowerCase().contains("invalid"),
                 "Actual message: " + message);
+    }
+
+    private void login(String username, String password) {
+        driver.get("https://the-internet.herokuapp.com/login");
+        driver.findElement(By.id("username")).sendKeys(username);
+        if (!password.isEmpty()) {
+            driver.findElement(By.id("password")).sendKeys(password);
+        }
+        driver.findElement(By.cssSelector("button[type='submit']")).click();
     }
 }
