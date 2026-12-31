@@ -21,4 +21,4 @@ UI-тест: [LoginTest.java](src/test/java/ru/qa/LoginTest.java)
 
 ## Статус
 UI-автотесты: 
-Два UI-автотеста успешно запущены на GitHub Actions.
+Три UI-автотеста успешно запущены на GitHub Actions.
