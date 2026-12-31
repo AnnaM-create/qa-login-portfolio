@@ -13,10 +13,20 @@ class LoginTest {
 
     @BeforeEach
     void setUp() {
+        String chromeDriver = System.getenv("CHROMEDRIVER_PATH");
+        if (chromeDriver != null && !chromeDriver.isEmpty()) {
+            System.setProperty("webdriver.chrome.driver", chromeDriver);
+        }
+
         ChromeOptions options = new ChromeOptions();
+        String chromeBinary = System.getenv("CHROME_BIN");
+        if (chromeBinary != null && !chromeBinary.isEmpty()) {
+            options.setBinary(chromeBinary);
+        }
+
         options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage");
         driver = new ChromeDriver(options);
-        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait = new WebDriverWait(driver, Duration.ofSeconds(20));
     }
 
     @AfterEach
