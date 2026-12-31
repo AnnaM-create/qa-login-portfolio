@@ -1,5 +1,7 @@
 # QA Login Portfolio
 
+![UI tests](https://github.com/AnnaM-create/qa-login-portfolio/actions/workflows/ui-tests.yml/badge.svg)
+
 Учебный проект для портфолио Junior QA.
 
 ## Объект тестирования
@@ -14,11 +16,10 @@ https://the-internet.herokuapp.com/login
 - [Пример баг-репорта](bug_reports.md)
 
 ## Автоматизация
-UI-тест: [LoginTest.java](src/test/java/ru/qa/LoginTest.java)
+UI-автотесты: [LoginTest.java](src/test/java/ru/qa/LoginTest.java)
 
 Для запуска нужны JDK 11+, Maven и Chrome.
 Команда запуска: `mvn test`.
 
 ## Статус
-UI-автотесты: 
 Три UI-автотеста успешно запущены на GitHub Actions.
